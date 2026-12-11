@@ -2,24 +2,34 @@
 
 export const profile = {
   name: 'Dvij Dhake',
-  title: 'Computer Engineering Student | Full Stack & Cloud Enthusiast',
-  college: 'Trinity College of Engineering and Research',
+  /** Hero subtitle (per brief, verbatim) */
+  subtitle: 'Computer Engineering Student | Full Stack · Cloud · AI',
+  title: 'Computer Engineering Student | Full Stack · Cloud · AI',
+  college: 'Trinity College of Engineering and Research, Pune',
   collegeShort: 'TCE&R',
-  academicYear: 'Second Year (SY)',
+  academicYear: 'Second Year',
   department: 'Computer Engineering',
   location: 'Pune, Maharashtra, India',
-  interests: ['Full Stack Development', 'Google Cloud', 'Artificial Intelligence', 'DevOps', 'Data Structures and Algorithms'],
+  /** Shown when a public email is configured; empty = hide email UI */
+  email: '',
+  interests: ['Full Stack Development', 'Cloud Computing', 'Artificial Intelligence', 'DevOps'],
+  availability: 'Open to internships, hackathons and collaborations',
 };
 
 export const socials = {
   github: 'https://github.com/dvijdhake01',
-  linkedin: 'https://www.linkedin.com/in/dvijdhake01/',
+  linkedin: 'https://www.linkedin.com/in/dvijdhake01',
   googleSkills: 'https://www.skills.google/public_profiles/d3f76464-624f-49cb-9af1-096fed7d2ba1',
 };
 
+/** Footer quote (per brief) */
 export const motto = 'I have no PRIME. I will forever evolve into a better version of myself!';
 export const tagline = 'Always Learning. Always Building. Always Evolving.';
 
+export const heroDescription =
+  'I enjoy building practical applications, exploring cloud infrastructure and transforming ideas into real-world digital experiences.';
+
+/** Kept for compatibility; Hero now uses the static subtitle (no rotator). */
 export const heroRoles = [
   'Computer Engineering Student',
   'Full Stack Developer',
@@ -43,6 +53,17 @@ Through academic projects and hands-on Google Cloud labs, I have gained practica
 
 I am currently focused on strengthening my software engineering fundamentals, exploring cloud-native technologies and preparing for internship opportunities where I can contribute, learn and grow.`;
 
+/** Quiet facts list shown in About (replaces the old emoji bento grid). */
+export const aboutFacts = [
+  { label: 'Education', value: 'Computer Engineering, Trinity College of Engineering and Research, Pune' },
+  { label: 'Year', value: 'Second Year' },
+  { label: 'Location', value: 'Pune, Maharashtra, India' },
+  { label: 'Interests', value: 'Full Stack Development, Cloud Computing, Artificial Intelligence, DevOps' },
+  { label: 'Availability', value: 'Internships, hackathons and collaborations' },
+  { label: 'Currently', value: 'Strengthening fundamentals, cloud-native development and DevOps' },
+];
+
+/** @deprecated Retained for compatibility; About now renders aboutFacts. */
 export const bentoItems = [
   { title: 'Education', description: 'Computer Engineering, Trinity College of Engineering and Research, Pune.', icon: '🎓', span: 'col-span-2' },
   { title: 'Location', description: 'Pune, Maharashtra, India', icon: '📍', span: '' },

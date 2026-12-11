@@ -19,6 +19,8 @@ export interface Project {
   image?: string;
   isIllustration?: boolean;
   notes?: string[];
+  /** One-line descriptor shown on the featured card (per brief). */
+  tagline?: string;
 }
 
 export const projects: Project[] = [
@@ -27,6 +29,8 @@ export const projects: Project[] = [
     name: 'CleanStreet',
     category: 'Full Stack',
     type: 'Academic Community Engagement Team Project',
+    tagline:
+      'A full-stack civic waste reporting platform with photo uploads, GPS detection, interactive maps, complaint management and configurable municipal notifications.',
     description:
       'CleanStreet is a full-stack civic waste reporting platform developed to support waste management and cleanliness in Pune. The application allows citizens to report waste using photographs, GPS coordinates and interactive maps, with configurable municipal email notification functionality.',
     features: [
@@ -58,6 +62,8 @@ export const projects: Project[] = [
     name: 'Music Playlist Manager',
     category: 'Data Structures',
     type: 'Academic Data Structures Mini Project',
+    tagline:
+      'An interactive educational application demonstrating doubly linked list operations, music playlist management and data structure visualization.',
     description:
       'An interactive educational web application demonstrating doubly linked list operations through a music playlist management simulator. The project combines theoretical data structure concepts with modern web visualization.',
     features: [
@@ -84,6 +90,8 @@ export const projects: Project[] = [
     name: 'AI Language Tutor',
     category: 'Artificial Intelligence',
     type: 'Full Stack Development Project',
+    tagline:
+      'A multilingual learning application featuring translation quizzes, adaptive learning, speech recognition and optional generative AI integration.',
     description:
       'A full-stack multilingual language-learning application combining interactive lessons, translation quizzes, adaptive difficulty, cloud speech services and optional generative AI.',
     features: [
@@ -108,6 +116,31 @@ export const projects: Project[] = [
     notes: [
       'Paid cloud speech and generative AI features are currently disabled and require additional secure API configuration.',
     ],
+  },
+  {
+    id: 'developer-portfolio',
+    name: 'Developer Portfolio',
+    category: 'Full Stack',
+    type: 'Personal Developer Website',
+    tagline:
+      'My personal developer website showcasing projects, technical skills, achievements and learning journey.',
+    description:
+      'My personal developer portfolio showcasing projects, technical skills, Google Cloud achievements and learning journey. Designed with a minimalist, professional aesthetic and built using React, TypeScript, Tailwind CSS and Vite.',
+    features: [
+      'Minimalist, narrow centered layout',
+      'Light and dark mode with persistent theme preference',
+      'Vertical learning journey timeline',
+      'Dynamic GitHub repositories page with search and language filters',
+      'Google Cloud Arcade achievements and skill badges',
+      'Responsive design for mobile, tablet and desktop',
+      'Accessible keyboard navigation and reduced-motion support',
+    ],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Framer Motion', 'Lucide React'],
+    github: 'https://github.com/dvijdhake01/Developer-Portfolio',
+    hosting: 'Vercel / GitHub Pages',
+    status: 'Deployed',
+    isIllustration: false,
+    notes: ['The live source code is publicly available on GitHub.'],
   },
 ];
 

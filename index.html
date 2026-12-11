@@ -1,16 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dvij Dhake | Developer Portfolio – Full Stack, Cloud & AI</title>
-    <meta name="description" content="Dvij Dhake is a Computer Engineering student from Pune exploring full-stack development, Google Cloud and artificial intelligence. Discover his projects, technical skills and cloud achievements." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Dvij Dhake | Full Stack Developer & Cloud Enthusiast</title>
+    <meta
+      name="description"
+      content="Portfolio of Dvij Dhake — Second-Year Computer Engineering student at Trinity College of Engineering and Research, Pune. Full-stack projects, Google Cloud Arcade achievements and a learning journey in cloud, AI and DevOps."
+    />
+    <meta name="author" content="Dvij Dhake" />
+
+    <!-- Canonical (primary domain; same build also serves Vercel) -->
+    <link rel="canonical" href="https://dvijdhake01.github.io/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dvij Dhake" />
+    <meta property="og:title" content="Dvij Dhake | Full Stack Developer & Cloud Enthusiast" />
+    <meta
+      property="og:description"
+      content="Second-Year Computer Engineering student building full-stack apps, exploring Google Cloud and AI. Open to internships, hackathons and collaborations."
+    />
+    <meta property="og:url" content="https://dvijdhake01.github.io/" />
+    <meta property="og:image" content="https://dvijdhake01.github.io/og.svg" />
+    <meta property="og:image:alt" content="Dvij Dhake — Developer Portfolio" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dvij Dhake | Full Stack Developer & Cloud Enthusiast" />
+    <meta
+      name="twitter:description"
+      content="Second-Year Computer Engineering student · Full Stack, Cloud & AI. Projects, Google Cloud Arcade Milestone 3, and an evolving learning journey."
+    />
+    <meta name="twitter:image" content="https://dvijdhake01.github.io/og.svg" />
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080b12" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+
+    <!-- Pre-paint theme: apply stored/system preference before first render -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark =
+            saved === 'dark' ||
+            (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dvij Dhake",
+        "url": "https://dvijdhake01.github.io/",
+        "jobTitle": "Computer Engineering Student",
+        "description": "Second-Year Computer Engineering student interested in Full Stack Development, Cloud Computing, Artificial Intelligence and DevOps.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Trinity College of Engineering and Research, Pune"
+        },
+        "sameAs": [
+          "https://github.com/dvijdhake01",
+          "https://www.linkedin.com/in/dvijdhake01",
+          "https://www.skills.google/public_profiles/d3f76464-624f-49cb-9af1-096fed7d2ba1"
+        ],
+        "knowsAbout": [
+          "Full Stack Development",
+          "Cloud Computing",
+          "Artificial Intelligence",
+          "DevOps",
+          "React",
+          "TypeScript",
+          "Google Cloud Platform"
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-dark-bg text-primary-text selection:bg-accent-primary/30">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

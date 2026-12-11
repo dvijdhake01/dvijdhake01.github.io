@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dvijdhake.vercel.app/sitemap.xml
+Sitemap: https://dvijdhake01.github.io/sitemap.xml

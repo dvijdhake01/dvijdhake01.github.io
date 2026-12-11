@@ -1,88 +1,101 @@
-import { Github, Linkedin } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Github, Linkedin, ArrowUp } from 'lucide-react';
+import { motto, tagline, profile, socials } from '../data/portfolio';
+import { navigateTo } from '../hooks/useHashRoute';
+
+const FOOTER_LINKS = [
+  { label: 'Home', section: 'home' },
+  { label: 'About', section: 'about' },
+  { label: 'Journey', section: 'journey' },
+  { label: 'Projects', section: 'projects' },
+  { label: 'Achievements', section: 'achievements' },
+  { label: 'Contact', section: 'contact' },
+] as const;
 
 export function Footer() {
-  const [year] = useState(new Date().getFullYear());
-  const [scrolled, setScrolled] = useState(false);
+  const year = new Date().getFullYear();
 
-  useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 100);
-    window.addEventListener('scroll', h, { passive: true });
-    return () => window.removeEventListener('scroll', h);
-  }, []);
+  const goToSection = (id: string) => {
+    const hash = window.location.hash.replace(/^#/, '');
+    const onProjectsView = hash.startsWith('/');
+    if (onProjectsView) {
+      navigateTo('home');
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <footer className="border-t border-white/5 bg-dark-bg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-12 gap-8">
-          {/* Logo */}
-          <div className="md:col-span-4">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="text-xl font-heading font-bold bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent">
-                DD
-              </span>
-            </div>
-            <div className="text-sm text-secondary-text leading-relaxed max-w-xs">
-              Dvij Dhake<br />
-              Computer Engineering Student<br />
-              Trinity College of Engineering and Research, Pune
-            </div>
-          </div>
+    <footer className="border-t border-line px-5 py-12">
+      <div className="mx-auto w-full max-w-4xl text-center">
+        <blockquote className="mx-auto max-w-md">
+          <p className="font-heading text-base font-medium leading-relaxed text-primary-text">
+            &ldquo;{motto}&rdquo;
+          </p>
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-text">
+            {tagline}
+          </p>
+        </blockquote>
 
-          {/* Navigation shortcuts */}
-          <div className="md:col-span-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-secondary-text/60 mb-4">Navigate</h4>
-            <div className="space-y-2">
-              {['Home', 'About', 'Skills', 'Projects', 'Achievements', 'Journey', 'Contact'].map((label) => (
+        <nav aria-label="Footer" className="mt-10">
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-secondary-text">
+            {FOOTER_LINKS.map((link) => (
+              <li key={link.section}>
                 <button
-                  key={label}
-                  onClick={() => {
-                    document.getElementById(label.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="text-xs text-secondary-text hover:text-accent-primary transition-colors cursor-pointer text-left"
+                  type="button"
+                  onClick={() => goToSection(link.section)}
+                  className="transition-colors hover:text-primary-text"
                 >
-                  {label}
+                  {link.label}
                 </button>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => navigateTo('projects')}
+                className="transition-colors hover:text-primary-text"
+              >
+                All Repositories
+              </button>
+            </li>
+          </ul>
+        </nav>
 
-          {/* Socials */}
-          <div className="md:col-span-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-secondary-text/60 mb-4">Connect</h4>
-            <div className="flex items-center gap-3">
-              <a href="https://github.com/dvijdhake01" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-dark-card text-secondary-text hover:text-accent-primary hover:bg-white/5 transition-colors">
-                <Github className="w-5 h-5" />
-              </a>
-              <a href="https://www.linkedin.com/in/dvijdhake01/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-dark-card text-secondary-text hover:text-accent-primary hover:bg-white/5 transition-colors">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-secondary-text/60 flex items-center gap-1">
-            <span>© {year} Dvij Dhake</span>
-          </div>
-          <div className="text-xs text-secondary-text/60">
-            Designed with curiosity. Built with code.
-          </div>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              scrolled ? 'bg-accent-primary text-white shadow-glow-sm' : 'bg-dark-card text-secondary-text border border-white/5 hover:bg-white/5'
-            }`}
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <a
+            href={socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="rounded-full border border-line p-2 text-secondary-text transition-colors hover:border-line-strong hover:text-primary-text"
           >
-            ↑ Top
+            <Github className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="rounded-full border border-line p-2 text-secondary-text transition-colors hover:border-line-strong hover:text-primary-text"
+          >
+            <Linkedin className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Back to top"
+            className="rounded-full border border-line p-2 text-secondary-text transition-colors hover:border-line-strong hover:text-primary-text"
+          >
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-8 text-center">
-          <p className="text-[10px] font-mono text-secondary-text/60 tracking-widest uppercase">
-            Always Learning. Always Building. Always Evolving.
-          </p>
-        </div>
+        <p className="mt-8 text-xs text-muted-text">
+          © {year} {profile.name} · {profile.collegeShort}
+        </p>
       </div>
     </footer>
   );

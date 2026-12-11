@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Dvij Dhake — Developer Portfolio</title>
+  <desc id="desc">Computer Engineering Student | Full Stack · Cloud · AI</desc>
+  <rect width="1200" height="630" fill="#080B12" />
+  <circle cx="600" cy="240" r="92" fill="none" stroke="#6366F1" stroke-width="3" />
+  <text x="600" y="262" text-anchor="middle" font-family="'Space Grotesk', Arial, sans-serif" font-size="72" font-weight="bold" fill="#F8FAFC">DD</text>
+  <text x="600" y="420" text-anchor="middle" font-family="'Space Grotesk', Arial, sans-serif" font-size="54" font-weight="600" fill="#F8FAFC">Dvij Dhake</text>
+  <text x="600" y="475" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="24" fill="#94A3B8">Computer Engineering Student | Full Stack · Cloud · AI</text>
+  <text x="600" y="545" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-size="20" fill="#6366F1">dvijdhake01.github.io</text>
+</svg>

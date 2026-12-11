@@ -1,43 +1,49 @@
-import { motion } from 'framer-motion';
 import { timelineMilestones } from '../data/timeline';
+import { Reveal } from './Reveal';
+import { SectionHeading } from './SectionHeading';
 
 export function Timeline() {
   return (
-    <section id="journey" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-12 text-center">
-          <h2 className="text-4xl font-heading font-bold text-primary-text">
-            Learning <span className="text-accent-primary">Journey</span>
-          </h2>
-          <p className="text-secondary-text mt-2">A timeline of milestones — no exact dates, just progress.</p>
-        </div>
+    <section id="journey" className="px-5 py-12">
+      <div className="mx-auto w-full max-w-4xl">
+        <SectionHeading
+          eyebrow="Journey"
+          title="Learning Timeline"
+          intro="Education, academic projects and cloud exploration — the path so far, in order."
+        />
 
-        <div className="relative max-w-3xl mx-auto">
-          {/* Timeline line */}
-          <div className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[2px] bg-accent-primary/20" />
-
-          {timelineMilestones.map((milestone, i) => {
-
-            return (
-              <motion.div
-                key={milestone.title}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
-                className="relative mb-14"
+        <ol className="relative space-y-10 border-l border-line pl-8 ml-2">
+          {timelineMilestones.map((milestone, i) => (
+            <Reveal as="li" key={milestone.title} delay={i * 0.04} className="relative">
+              {/* Dot */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-[37px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-line-strong bg-surface"
               >
-                <div className="absolute left-1/2 top-3 -translate-x-1/2 z-10 w-6 h-6 rounded-full bg-dark-bg border border-accent-primary text-accent-primary flex items-center justify-center">
-                  <span className="text-[10px]">{i + 1}</span>
-                </div>
-                <div className="relative pl-12 pr-4">
-                  <h3 className="text-lg font-heading font-semibold text-primary-text">{milestone.title}</h3>
-                  <p className="text-secondary-text mt-1 leading-relaxed">{milestone.description}</p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              </span>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3 className="font-heading text-base font-semibold text-primary-text">
+                  {milestone.title}
+                </h3>
+                {milestone.badge ? (
+                  <span className="rounded-full border border-[var(--surface-border-strong)] bg-accent-soft px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
+                    {milestone.badge}
+                  </span>
+                ) : null}
+              </div>
+
+              {(milestone.period || milestone.institution) ? (
+                <p className="mt-1 font-mono text-xs text-muted-text">
+                  {[milestone.period, milestone.institution].filter(Boolean).join(' · ')}
+                </p>
+              ) : null}
+
+              <p className="mt-2 text-sm leading-relaxed text-secondary-text">{milestone.description}</p>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );
