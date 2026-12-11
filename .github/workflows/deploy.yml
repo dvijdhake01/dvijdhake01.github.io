@@ -1,0 +1,76 @@
+# Static HTML to GitHub Pages — https://dvijdhake01.github.io/
+#
+# Target repository: dvijdhake01/dvijdhake01.github.io (user site, root domain).
+# This workflow is no-op outside that repository: it only runs when the
+# repository name is exactly `dvijdhake01.github.io`, so copies of this file
+# in other repos (e.g. Developer-Portfolio) never deploy.
+#
+# Deployment model:
+#   - Builds with Vite at the root base path (`/`) for the user-site domain.
+#   - Publishes `dist/` via the official actions/deploy-pages action.
+#   - Hash routing + the built-in 404.html fallback (vite.config.ts) keep
+#     deep links working on GitHub Pages; the same source also builds for
+#     Vercel (root base) without changes.
+
+name: Deploy to GitHub Pages
+
+on:
+  # Deploy on pushes to main of the target repository.
+  push:
+    branches: ["main"]
+  # Manual trigger from the Actions tab.
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the
+# run in progress and the latest queued. Do NOT cancel in-progress runs.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Restrict deployment to the dvijdhake01.github.io repository only.
+    if: github.repository == 'dvijdhake01/dvijdhake01.github.io'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+        env:
+          # User site is served from the domain root.
+          VITE_BASE_PATH: /
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
