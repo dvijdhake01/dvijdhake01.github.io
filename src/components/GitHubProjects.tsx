@@ -151,7 +151,7 @@ export function GitHubProjects() {
 
   return (
     <section className="px-5 pb-16 pt-28">
-      <div className="mx-auto w-full max-w-4xl">
+      <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">GitHub</p>
           <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-primary-text sm:text-4xl">

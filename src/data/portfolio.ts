@@ -45,13 +45,12 @@ export const stats = [
   { label: 'Year of Study', value: 2 },
 ];
 
-export const aboutBio = `I'm Dvij Dhake, a second-year Computer Engineering student at Trinity College of Engineering and Research, Pune.
+/** Personal, readable bio for "Life beyond code" — 3 short paragraphs, reduced from the earlier resume-style text. */
+export const aboutBio = `Hi, I'm Dvij — a second-year Computer Engineering student at Trinity College of Engineering and Research, Pune. Most of my learning happens by building: small apps that solve real annoyances, classroom projects that slowly turn into something I'm proud of.
 
-I'm passionate about Full Stack Development, Cloud Computing and Artificial Intelligence. My approach to learning involves building practical applications, solving problems, experimenting with emerging technologies and continuously improving my technical knowledge.
+Lately that curiosity has pulled me toward the cloud. Through Google Cloud Arcade labs I've been exploring how applications are deployed, secured and scaled — Terraform, Kubernetes, Cloud Run and BigQuery — while sharpening my fundamentals in React, TypeScript, Node.js and data structures.
 
-Through academic projects and hands-on Google Cloud labs, I have gained practical exposure to frontend development, backend services, REST APIs, databases, cloud infrastructure and application deployment.
-
-I am currently focused on strengthening my software engineering fundamentals, exploring cloud-native technologies and preparing for internship opportunities where I can contribute, learn and grow.`;
+When I'm not writing code or in a lab, you'll usually find me planning the next trek, catching up with friends, or sketching the next idea I'd like to build. The photos and moments below are a small window into that side of life.`;
 
 /** Quiet facts list shown in About (replaces the old emoji bento grid). */
 export const aboutFacts = [

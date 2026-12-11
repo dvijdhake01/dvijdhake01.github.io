@@ -21,6 +21,14 @@ export interface Project {
   notes?: string[];
   /** One-line descriptor shown on the featured card (per brief). */
   tagline?: string;
+  /** Distinct problem statement shown on the card. */
+  problem?: string;
+  /** Distinct solution statement shown on the card. */
+  solution?: string;
+  /** What the card image actually is, for honest labelling. */
+  imageKind?: 'screenshot' | 'illustration' | 'placeholder';
+  /** Probe order for real screenshots; listed first, they win over `image`. */
+  screenshot?: string[];
 }
 
 export const projects: Project[] = [
@@ -50,8 +58,14 @@ export const projects: Project[] = [
     hosting: 'Render',
     status: 'Deployed – Educational Demo',
     isFeatured: true,
-    isIllustration: true,
-    image: '/images/projects/cleanstreet.svg',
+    isIllustration: false,
+    image: '/images/projects/cleanstreet.png',
+    imageKind: 'screenshot',
+    screenshot: ['/images/projects/cleanstreet.png', '/images/projects/cleanstreet.webp'],
+    problem:
+      'Waste dumps in crowded neighbourhoods are reported late, without photos or precise locations, so complaints are hard to verify and resolve.',
+    solution:
+      'A civic reporting app where citizens upload a photo with GPS on a map, track complaints end-to-end, and configurable municipal email alerts keep the responsible team informed.',
     notes: [
       'The public deployment is an educational demonstration.',
       'It uses temporary storage and is not intended for actual municipal complaint reporting.',
@@ -81,8 +95,14 @@ export const projects: Project[] = [
     liveDemo: 'https://music-playlist-manager-eight.vercel.app/',
     hosting: 'Vercel',
     status: 'Deployed',
-    isIllustration: true,
-    image: '/images/projects/music-playlist.svg',
+    isIllustration: false,
+    image: '/images/projects/music-playlist.png',
+    imageKind: 'screenshot',
+    screenshot: ['/images/projects/music-playlist.png', '/images/projects/music-playlist.webp'],
+    problem:
+      'Doubly linked list operations are abstract in the classroom — pointer changes are hard to picture from theory alone.',
+    solution:
+      'A playlist simulator that visualises every node and pointer live as you add, remove and navigate songs, with playback simulation and complexity notes.',
     notes: ['Playback is simulated and does not provide actual music streaming.'],
   },
   {
@@ -111,8 +131,14 @@ export const projects: Project[] = [
     backend: 'https://ai-language-tutor-backend-xnx2.onrender.com/',
     hosting: 'Frontend: Vercel, Backend: Render',
     status: 'Deployed – Limited Demo',
-    isIllustration: true,
-    image: '/images/projects/ai-language-tutor.svg',
+    isIllustration: false,
+    image: '/images/projects/ai-language-tutor.png',
+    imageKind: 'screenshot',
+    screenshot: ['/images/projects/ai-language-tutor.png', '/images/projects/ai-language-tutor.webp'],
+    problem:
+      'Most language apps stay at a fixed difficulty and rarely practise speaking, so learners plateau quickly.',
+    solution:
+      'Multilingual lessons across English, Spanish, French and German with adaptive quizzes, Levenshtein-scored answers, and optional speech plus AI features.',
     notes: [
       'Paid cloud speech and generative AI features are currently disabled and require additional secure API configuration.',
     ],
@@ -127,7 +153,7 @@ export const projects: Project[] = [
     description:
       'My personal developer portfolio showcasing projects, technical skills, Google Cloud achievements and learning journey. Designed with a minimalist, professional aesthetic and built using React, TypeScript, Tailwind CSS and Vite.',
     features: [
-      'Minimalist, narrow centered layout',
+      'Editorial, handcrafted creative layout',
       'Light and dark mode with persistent theme preference',
       'Vertical learning journey timeline',
       'Dynamic GitHub repositories page with search and language filters',
@@ -140,7 +166,11 @@ export const projects: Project[] = [
     hosting: 'Vercel / GitHub Pages',
     status: 'Deployed',
     isIllustration: false,
-    notes: ['The live source code is publicly available on GitHub.'],
+    imageKind: 'placeholder',
+    problem:
+      'A coursework-heavy semester made it easy to lose track of what I had built, learned, and earned.',
+    solution:
+      'This editorial portfolio documenting projects, the cloud journey, achievements and live GitHub activity in one personal space.',
   },
 ];
 

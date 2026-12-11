@@ -41,8 +41,8 @@ export function GitHubSnapshot() {
   ];
 
   return (
-    <section aria-label="GitHub snapshot" className="px-5 pb-12">
-      <div className="mx-auto w-full max-w-4xl">
+    <section aria-label="GitHub snapshot" className="px-5 pb-8">
+      <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <div className="card px-6 py-5">
             <div className="flex flex-wrap items-center justify-between gap-3">

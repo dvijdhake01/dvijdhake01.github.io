@@ -3,6 +3,13 @@
 export interface AchievementBadge {
   name: string;
   category: string;
+  /**
+   * Earned badge image (public/), used only when a genuine asset exists.
+   * When absent the showcase falls back to a clean text card — never fabricated.
+   */
+  image?: string;
+  /** Per-badge verification link, when available (else the profile link below). */
+  verificationUrl?: string;
 }
 
 export const arcadeMilestone = {

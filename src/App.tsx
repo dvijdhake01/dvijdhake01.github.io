@@ -1,11 +1,13 @@
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Timeline } from './components/Timeline';
-import { GitHubSnapshot } from './components/GitHubSnapshot';
 import { Projects } from './components/Projects';
+import { Timeline } from './components/Timeline';
 import { Skills } from './components/Skills';
+import { HowIBuild } from './components/HowIBuild';
+import { About } from './components/About';
+import { LifeBeyondCode } from './components/LifeBeyondCode';
+import { GitHubSnapshot } from './components/GitHubSnapshot';
 import { Achievements } from './components/Achievements';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -17,11 +19,13 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <About />
+      <Projects />
       <Timeline />
       <GitHubSnapshot />
-      <Projects />
       <Skills />
+      <HowIBuild />
+      <About />
+      <LifeBeyondCode />
       <Achievements />
       <Contact />
     </>

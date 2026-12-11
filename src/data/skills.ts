@@ -18,7 +18,7 @@ export interface SkillCategory {
 export const skillCategories: SkillCategory[] = [
   {
     id: 'programming',
-    title: 'Programming Languages',
+    title: 'Programming',
     skills: [
       { name: 'C', usage: 'learning' },
       { name: 'C++', usage: 'learning' },
@@ -39,7 +39,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'backend',
-    title: 'Backend & Databases',
+    title: 'Backend Development',
     skills: [
       { name: 'Node.js', usage: 'project' },
       { name: 'Express', usage: 'project' },
@@ -55,18 +55,24 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Kubernetes', usage: 'learning' },
       { name: 'Cloud Run', usage: 'learning' },
       { name: 'BigQuery', usage: 'learning' },
-      { name: 'Git', usage: 'project' },
       { name: 'CI/CD', usage: 'learning' },
     ],
   },
   {
-    id: 'tools',
-    title: 'Tools & Platforms',
+    id: 'ai',
+    title: 'AI & Productivity',
     skills: [
-      { name: 'VS Code', usage: 'project' },
-      { name: 'GitHub', usage: 'project' },
       { name: 'Claude Code', usage: 'project' },
       { name: 'Google AI Studio', usage: 'learning' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Developer Tools',
+    skills: [
+      { name: 'Git', usage: 'project' },
+      { name: 'GitHub', usage: 'project' },
+      { name: 'VS Code', usage: 'project' },
       { name: 'Vercel', usage: 'project' },
       { name: 'Render', usage: 'project' },
     ],

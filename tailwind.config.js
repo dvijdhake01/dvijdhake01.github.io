@@ -15,8 +15,8 @@ export default {
         secondary: { text: '#475569' },
       },
       fontFamily: {
-        heading: ['"Space Grotesk"', 'sans-serif'],
-        sans: ['"Inter"', 'sans-serif'],
+        heading: ['"Bricolage Grotesque"', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       // No glow shadows, no gradient/orbit/float animations anywhere.

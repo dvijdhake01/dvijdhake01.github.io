@@ -5,7 +5,7 @@ import { Reveal } from './Reveal';
 export function NotFound() {
   return (
     <section className="px-5 pb-24 pt-40">
-      <div className="mx-auto w-full max-w-4xl text-center">
+      <div className="mx-auto w-full max-w-6xl text-center">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">404</p>
           <h1 className="mt-3 font-heading text-4xl font-semibold tracking-tight text-primary-text">

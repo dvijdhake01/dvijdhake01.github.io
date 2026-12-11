@@ -4,9 +4,9 @@ import { navigateTo } from '../hooks/useHashRoute';
 
 const FOOTER_LINKS = [
   { label: 'Home', section: 'home' },
-  { label: 'About', section: 'about' },
+  { label: 'Work', section: 'work' },
   { label: 'Journey', section: 'journey' },
-  { label: 'Projects', section: 'projects' },
+  { label: 'About', section: 'about' },
   { label: 'Achievements', section: 'achievements' },
   { label: 'Contact', section: 'contact' },
 ] as const;
@@ -29,7 +29,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line px-5 py-12">
-      <div className="mx-auto w-full max-w-4xl text-center">
+      <div className="mx-auto w-full max-w-6xl text-center">
         <blockquote className="mx-auto max-w-md">
           <p className="font-heading text-base font-medium leading-relaxed text-primary-text">
             &ldquo;{motto}&rdquo;

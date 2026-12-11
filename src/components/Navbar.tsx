@@ -14,12 +14,10 @@ interface NavLink {
 
 const NAV_LINKS: NavLink[] = [
   { label: 'Home', target: 'home', kind: 'section' },
-  { label: 'About', target: 'about', kind: 'section' },
+  { label: 'Work', target: 'work', kind: 'section' },
   { label: 'Journey', target: 'journey', kind: 'section' },
-  { label: 'Projects', target: 'projects', kind: 'section' },
-  { label: 'All Repos', target: '#/projects', kind: 'page' },
-  { label: 'Achievements', target: 'achievements', kind: 'section' },
-  { label: 'Contact', target: 'contact', kind: 'section' },
+  { label: 'About', target: 'about', kind: 'section' },
+  { label: 'GitHub', target: '#/projects', kind: 'page' },
 ];
 
 const SECTION_IDS = NAV_LINKS.filter((l) => l.kind === 'section').map((l) => l.target);
@@ -30,7 +28,7 @@ function LogoMark() {
       aria-hidden="true"
       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong font-heading text-[11px] font-bold tracking-tight text-primary-text"
     >
-      DD
+      dv
     </span>
   );
 }
@@ -84,7 +82,7 @@ export function Navbar() {
   };
 
   const linkClass = (isActive: boolean) =>
-    `whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
+    `whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors ${
       isActive
         ? 'text-accent underline underline-offset-4 decoration-2'
         : 'text-secondary-text hover:text-primary-text'
@@ -93,12 +91,12 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled ? 'border-line bg-surface/90 backdrop-blur' : 'border-transparent bg-transparent'
+        scrolled ? 'border-line bg-surface/90 backdrop-blur-md' : 'border-transparent bg-transparent'
       }`}
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 w-full max-w-4xl items-center justify-between px-5"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5"
       >
         {/* Wordmark */}
         <button
@@ -109,19 +107,19 @@ export function Navbar() {
         >
           <LogoMark />
           <span className="hidden whitespace-nowrap font-heading text-[15px] font-semibold tracking-tight text-primary-text min-[420px]:inline">
-            Dvij Dhake
+            dvij.
           </span>
         </button>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-0.5 lg:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) =>
             link.kind === 'page' ? (
               <button
                 key={link.label}
                 type="button"
                 onClick={goToPage}
-                className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-secondary-text transition-colors hover:text-primary-text"
+                className="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-secondary-text transition-colors hover:text-primary-text"
               >
                 {link.label}
               </button>
@@ -194,7 +192,7 @@ export function Navbar() {
       {/* Mobile menu */}
       {open ? (
         <div id="mobile-menu" className="border-t border-line bg-surface lg:hidden">
-          <div className="mx-auto w-full max-w-4xl space-y-1 px-5 py-4">
+          <div className="mx-auto w-full max-w-6xl space-y-1 px-5 py-4">
             {NAV_LINKS.map((link) =>
               link.kind === 'page' ? (
                 <button
